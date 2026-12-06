@@ -1,11 +1,16 @@
+import sys
+
 from stats import chars_dict_to_sorted_list, count_char, count_words
 
 
 def main():
-    book_path = "books/frankenstein.txt"
+    if len(sys.argv) < 2:
+        print("Usage: python3 main.py <path_to_book>")
+        sys.exit(1)
+
+    book_path = sys.argv[1]
     text = get_book_text(book_path)
     num_words = count_words(text)
-    # print(f"Found {num_words} total words")
     char_count_dict = count_char(text)
     sorted_list = chars_dict_to_sorted_list(char_count_dict)
     print_report(sorted_list=sorted_list, filepath=book_path, num_words=num_words)
