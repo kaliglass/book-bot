@@ -1,4 +1,4 @@
-from stats import count_char, count_words
+from stats import chars_dict_to_sorted_list, count_char, count_words
 
 
 def main():
@@ -7,7 +7,7 @@ def main():
     num_words = count_words(text)
     print(f"Found {num_words} total words")
     char_count_dict = count_char(text)
-    print(char_count_dict)
+    print(chars_dict_to_sorted_list(char_count_dict))
 
 
 def get_book_text(filepath: str) -> str:
